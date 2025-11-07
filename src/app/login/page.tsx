@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
+import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -10,6 +12,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -109,7 +112,15 @@ export default function LoginPage() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <div className="flex justify-between items-center">
+                      <FormLabel>Password</FormLabel>
+                       <NextLink
+                        href="#"
+                        className="text-sm font-medium text-primary hover:underline"
+                      >
+                        Forgot password?
+                      </NextLink>
+                    </div>
                     <FormControl>
                       <Input type="password" placeholder="••••••••" {...field} />
                     </FormControl>
@@ -123,6 +134,12 @@ export default function LoginPage() {
             </form>
           </Form>
         </CardContent>
+        <CardFooter className="text-center text-sm text-muted-foreground justify-center">
+            Don't have an account?{' '}
+            <NextLink href="#" className="font-semibold text-primary hover:underline ml-1">
+              Sign up
+            </NextLink>
+        </CardFooter>
       </Card>
     </main>
   );
