@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function GpsMap({ location }: { location: { lat: number; lon: number } }) {
   const mapImage = PlaceHolderImages.find(img => img.id === 'map-background');
   
-  if (!mapImage) {
+  if (!mapImage || !mapImage.imageUrl) {
     return <Skeleton className="w-full h-full min-h-[400px]" />;
   }
 
