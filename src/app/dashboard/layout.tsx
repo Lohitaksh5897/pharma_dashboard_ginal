@@ -10,7 +10,6 @@ import {
   ClipboardList,
   Bell,
   Map as MapIcon,
-  Package,
   Menu,
   Megaphone,
 } from "lucide-react";
@@ -22,6 +21,7 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { FirebaseLogo } from "@/components/firebase-logo";
 
 const navLinks = [
   { href: "/dashboard", label: "Dashboard", icon: Home },
@@ -73,7 +73,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               <SheetContent side="left" className="w-[300px] sm:w-[400px]">
                 <SheetHeader className="mb-8 text-left">
                   <NextLink href="/dashboard" className="flex items-center gap-2">
-                    <Package className="h-7 w-7 text-primary" />
+                    <FirebaseLogo className="h-7 w-7 text-primary" />
                     <h1 className="text-2xl font-bold font-headline text-foreground">
                       PharmaChain
                     </h1>
@@ -98,7 +98,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             </Sheet>
 
             <NextLink href="/dashboard" className="hidden items-center gap-2 md:flex">
-              <Package className="h-7 w-7 text-primary" />
+              <FirebaseLogo className="h-7 w-7 text-primary" />
               <h1 className="text-2xl font-bold font-headline text-foreground">
                 PharmaChain
               </h1>

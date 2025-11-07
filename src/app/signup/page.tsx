@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Box } from "lucide-react";
+import { FirebaseLogo } from "@/components/firebase-logo";
 import { useToast } from "@/hooks/use-toast";
 
 const signUpSchema = z.object({
@@ -87,7 +87,7 @@ export default function SignUpPage() {
       <Card className="w-full max-w-sm shadow-2xl">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
-            <Box className="w-12 h-12 text-primary" />
+            <FirebaseLogo className="w-12 h-12 text-primary" />
           </div>
           <CardTitle className="text-2xl font-headline">Create an Account</CardTitle>
           <CardDescription>Join PharmaChain Track today!</CardDescription>

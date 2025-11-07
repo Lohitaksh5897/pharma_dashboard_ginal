@@ -25,7 +25,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Box } from "lucide-react";
+import { FirebaseLogo } from "@/components/firebase-logo";
 import { useToast } from "@/hooks/use-toast";
 
 const loginSchema = z.object({
@@ -86,7 +86,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm shadow-2xl">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
-            <Box className="w-12 h-12 text-primary" />
+            <FirebaseLogo className="w-12 h-12 text-primary" />
           </div>
           <CardTitle className="text-2xl font-headline">PharmaChain Track</CardTitle>
           <CardDescription>Welcome! Please log in to access the dashboard.</CardDescription>
