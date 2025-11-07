@@ -1,13 +1,11 @@
-
 "use client"
 import Image from 'next/image';
 import NextLink from 'next/link';
 import { useState } from 'react';
-import { ArrowLeft, Layers, MapIcon, Minus, Plus, Satellite } from 'lucide-react';
+import { ArrowLeft, Layers, Minus, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { batches } from '@/lib/batch-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { cn } from '@/lib/utils';
 import {
   Tooltip,
   TooltipContent,
