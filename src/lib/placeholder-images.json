@@ -1,10 +1,16 @@
 {
   "placeholderImages": [
     {
-      "id": "map-background",
+      "id": "map-satellite",
       "description": "A satellite map of India for GPS tracking.",
-      "imageUrl": "https://images.unsplash.com/photo-1577922192705-64353a29a393?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYXRlbGxpdGUlMjBtYXAlMjBvZiUyMGluZGlhfGVufDB8fHx8MTcxNzYxMDQ4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1577922192705-64353a29a393?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYXRlbGxpdGUlMjBtYXAlMjBvZiUyMGluZGlhfGVufDB8fHx8MTcxNzYxMDQ4Mnww&ixlib=rb-4.1.0&q=80&w=1920",
       "imageHint": "satellite map india"
+    },
+    {
+      "id": "map-streets",
+      "description": "A street map of a city.",
+      "imageUrl": "https://images.unsplash.com/photo-1594149929949-c104a37b3753?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHN0cmVldCUyMG1hcHxlbnwwfHx8fDE3MTc4ODU5NTB8MA&ixlib=rb-4.1.0&q=80&w=1920",
+      "imageHint": "street map"
     }
   ]
 }
