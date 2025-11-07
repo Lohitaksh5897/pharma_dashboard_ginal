@@ -9,7 +9,7 @@ import {
   Home,
   ClipboardList,
   Bell,
-  Map,
+  Map as MapIcon,
   Package,
   Menu,
 } from "lucide-react";
@@ -26,7 +26,7 @@ const navLinks = [
   { href: "/dashboard", label: "Dashboard", icon: Home },
   { href: "/batches", label: "Batches", icon: ClipboardList },
   { href: "/alerts", label: "Alerts", icon: Bell },
-  { href: "/gps-control", label: "GPS Control", icon: Map },
+  { href: "/gps-control", label: "GPS Control", icon: MapIcon },
 ];
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
