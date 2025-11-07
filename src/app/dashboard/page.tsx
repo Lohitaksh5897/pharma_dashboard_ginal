@@ -10,16 +10,20 @@ import {
   Package,
   Truck,
   CheckCircle,
-  List,
-  Activity,
-  Bell,
+  Calendar as CalendarIcon,
 } from "lucide-react";
+import { DateRange } from "react-day-picker";
+import { addDays, format } from "date-fns";
 import { InfoCard } from "@/components/dashboard/info-card-new";
 import { ActiveAlerts } from "@/components/dashboard/active-alerts-new";
 import { DashboardSkeleton } from "@/components/dashboard/dashboard-skeleton";
 import { IoTCard } from "@/components/dashboard/iot-card";
 import { RecentBatches } from "@/components/dashboard/recent-batches";
 import { batches } from "@/lib/batch-data";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
 
 // Constants for simulation
 const TEMP_THRESHOLD_HIGH = 25;
@@ -33,6 +37,10 @@ export default function DashboardPage() {
     humidity: 50,
     pressure: 1012,
     sealBroken: false,
+  });
+  const [date, setDate] = useState<DateRange | undefined>({
+    from: addDays(new Date(), -7),
+    to: new Date(),
   });
 
   const summary = useMemo(() => {
@@ -109,6 +117,50 @@ export default function DashboardPage() {
   return (
     <div className="flex-1">
       <div className="container mx-auto p-4 md:p-6 lg:p-8 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold tracking-tight">Dashboard</h2>
+             <div className="flex items-center space-x-2">
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      id="date"
+                      variant={"outline"}
+                      className={cn(
+                        "w-[300px] justify-start text-left font-normal",
+                        !date && "text-muted-foreground"
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {date?.from ? (
+                        date.to ? (
+                          <>
+                            {format(date.from, "LLL dd, y")} -{" "}
+                            {format(date.to, "LLL dd, y")}
+                          </>
+                        ) : (
+                          format(date.from, "LLL dd, y")
+                        )
+                      ) : (
+                        <span>Pick a date</span>
+                      )}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="end">
+                    <Calendar
+                      initialFocus
+                      mode="range"
+                      defaultMonth={date?.from}
+                      selected={date}
+                      onSelect={setDate}
+                      numberOfMonths={2}
+                    />
+                  </PopoverContent>
+                </Popover>
+                 <Button onClick={() => setDate({from: addDays(new Date(), -1), to: new Date()})}>Yesterday</Button>
+                 <Button onClick={() => setDate({from: addDays(new Date(), -7), to: new Date()})}>Last 7 days</Button>
+                 <Button onClick={() => setDate({from: addDays(new Date(), -30), to: new Date()})}>Last 30 days</Button>
+            </div>
+        </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <InfoCard
             title="Total Batches"
