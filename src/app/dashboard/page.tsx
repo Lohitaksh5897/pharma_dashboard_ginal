@@ -20,7 +20,7 @@ import { DashboardSkeleton } from "@/components/dashboard/dashboard-skeleton";
 const TEMP_THRESHOLD_HIGH = 25;
 const TEMP_THRESHOLD_LOW = 15;
 const HUMIDITY_THRESHOLD_HIGH = 60;
-const INITIAL_LOCATION = { lat: 34.0522, lon: -118.2437 };
+const INITIAL_LOCATION = { lat: 28.6139, lon: 77.2090 }; // New Delhi, India
 
 export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
