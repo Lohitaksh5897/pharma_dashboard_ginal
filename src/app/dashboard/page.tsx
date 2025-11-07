@@ -4,23 +4,25 @@ import { useState, useEffect, useMemo } from "react";
 import {
   Thermometer,
   Droplets,
-  Gauge,
+  Wind,
   AlertTriangle,
-  PackageCheck,
+  Package,
   Truck,
-  Bell,
   CheckCircle,
+  List,
+  Activity,
+  Bell,
 } from "lucide-react";
-import { InfoCard } from "@/components/dashboard/info-card";
-import { GpsMap } from "@/components/dashboard/gps-map";
-import { ActiveAlerts } from "@/components/dashboard/active-alerts";
+import { InfoCard } from "@/components/dashboard/info-card-new";
+import { ActiveAlerts } from "@/components/dashboard/active-alerts-new";
 import { DashboardSkeleton } from "@/components/dashboard/dashboard-skeleton";
+import { IoTCard } from "@/components/dashboard/iot-card";
+import { RecentBatches } from "@/components/dashboard/recent-batches";
 
 // Constants for simulation
 const TEMP_THRESHOLD_HIGH = 25;
 const TEMP_THRESHOLD_LOW = 15;
 const HUMIDITY_THRESHOLD_HIGH = 60;
-const INITIAL_LOCATION = { lat: 28.6139, lon: 77.2090 }; // New Delhi, India
 
 export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
@@ -30,62 +32,48 @@ export default function DashboardPage() {
     pressure: 1012,
     sealBroken: false,
   });
-  const [location, setLocation] = useState(INITIAL_LOCATION);
 
   const activeAlerts = useMemo(() => {
-    const newAlerts: string[] = [];
+    const newAlerts: { message: string, type: 'warning' | 'error' }[] = [];
     if (sensorData.temperature > TEMP_THRESHOLD_HIGH) {
-      newAlerts.push(`High Temperature: ${sensorData.temperature.toFixed(1)}°C (Threshold: ${TEMP_THRESHOLD_HIGH}°C)`);
+      newAlerts.push({ message: `High Temperature: ${sensorData.temperature.toFixed(1)}°C`, type: 'error' });
     }
     if (sensorData.temperature < TEMP_THRESHOLD_LOW) {
-      newAlerts.push(`Low Temperature: ${sensorData.temperature.toFixed(1)}°C (Threshold: ${TEMP_THRESHOLD_LOW}°C)`);
+       newAlerts.push({ message: `Low Temperature: ${sensorData.temperature.toFixed(1)}°C`, type: 'error' });
     }
     if (sensorData.humidity > HUMIDITY_THRESHOLD_HIGH) {
-      newAlerts.push(`High Humidity: ${sensorData.humidity.toFixed(1)}% (Threshold: ${HUMIDITY_THRESHOLD_HIGH}%)`);
+       newAlerts.push({ message: `High Humidity: ${sensorData.humidity.toFixed(1)}%`, type: 'warning' });
     }
     if (sensorData.sealBroken) {
-      newAlerts.push("Security seal broken! Shipment may be compromised.");
+       newAlerts.push({ message: "Security seal broken!", type: 'error' });
     }
     return newAlerts;
   }, [sensorData]);
 
   useEffect(() => {
     const sensorInterval = setInterval(() => {
-      setSensorData(prev => {
-        // Simulate more noticeable but bounded changes
-        const tempChange = (Math.random() - 0.5) * 2; // Change between -1 and 1
+      setSensorData((prev) => {
+        const tempChange = (Math.random() - 0.5) * 2;
         const newTemp = Math.max(10, Math.min(35, prev.temperature + tempChange));
-
-        const humidityChange = (Math.random() - 0.5) * 5; // Change between -2.5 and 2.5
+        const humidityChange = (Math.random() - 0.5) * 5;
         const newHumidity = Math.max(30, Math.min(80, prev.humidity + humidityChange));
-        
-        const pressureChange = (Math.random() - 0.5) * 4; // Change between -2 and 2
+        const pressureChange = (Math.random() - 0.5) * 4;
         const newPressure = Math.max(980, Math.min(1050, prev.pressure + pressureChange));
-
-        // Let's make seal breaking a rarer but possible event
-        const breakSeal = !prev.sealBroken && Math.random() < 0.05; // 5% chance to break if not already broken
+        const breakSeal = !prev.sealBroken && Math.random() < 0.05;
 
         return {
           temperature: newTemp,
           humidity: newHumidity,
           pressure: newPressure,
           sealBroken: prev.sealBroken || breakSeal,
-        }
+        };
       });
     }, 5000);
-
-    const locationInterval = setInterval(() => {
-      setLocation(prev => ({
-        lat: prev.lat + (Math.random() - 0.49) * 0.01,
-        lon: prev.lon + (Math.random() - 0.49) * 0.01,
-      }));
-    }, 10000);
 
     const timer = setTimeout(() => setLoading(false), 1500);
 
     return () => {
       clearInterval(sensorInterval);
-      clearInterval(locationInterval);
       clearTimeout(timer);
     };
   }, []);
@@ -96,22 +84,37 @@ export default function DashboardPage() {
 
   return (
     <div className="flex-1">
-      <div className="container mx-auto p-4 md:p-6 lg:p-8 space-y-8">
+      <div className="container mx-auto p-4 md:p-6 lg:p-8 space-y-6">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <InfoCard title="Temperature" value={`${sensorData.temperature.toFixed(1)} °C`} icon={<Thermometer className="h-5 w-5" />} description={`Range: ${TEMP_THRESHOLD_LOW}-${TEMP_THRESHOLD_HIGH}°C`} />
-            <InfoCard title="Humidity" value={`${sensorData.humidity.toFixed(1)} %`} icon={<Droplets className="h-5 w-5" />} description={`Max: ${HUMIDITY_THRESHOLD_HIGH}%`} />
-            <InfoCard title="Air Pressure" value={`${sensorData.pressure.toFixed(0)} hPa`} icon={<Gauge className="h-5 w-5" />} />
-            <InfoCard title="Seal Status" value={sensorData.sealBroken ? "Broken" : "Intact"} icon={sensorData.sealBroken ? <AlertTriangle className="h-5 w-5" /> : <CheckCircle className="h-5 w-5" />} colorClass={sensorData.sealBroken ? "text-destructive" : "text-green-500"} />
+          <InfoCard
+            title="Total Batches"
+            value={0}
+            icon={Package}
+            iconBgColor="bg-blue-500"
+          />
+          <InfoCard
+            title="Approved"
+            value={0}
+            icon={CheckCircle}
+            iconBgColor="bg-green-500"
+          />
+          <InfoCard
+            title="In Transit"
+            value={0}
+            icon={Truck}
+            iconBgColor="bg-orange-500"
+          />
+          <InfoCard
+            title="Active Alerts"
+            value={activeAlerts.length}
+            icon={AlertTriangle}
+            iconBgColor="bg-red-500"
+          />
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-             <InfoCard title="Approved Batches" value="1,204" icon={<PackageCheck className="h-5 w-5" />} />
-             <InfoCard title="Shipments In Transit" value="87" icon={<Truck className="h-5 w-5" />} />
-             <InfoCard title="Active Alerts" value={activeAlerts.length} icon={<Bell className="h-5 w-5" />} colorClass={activeAlerts.length > 0 ? "text-destructive" : "text-primary"} />
-        </div>
-        
-        <div className="grid gap-6 lg:grid-cols-3">
-          <GpsMap location={location} />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <RecentBatches />
+          <IoTCard sensorData={sensorData} thresholds={{TEMP_THRESHOLD_HIGH, TEMP_THRESHOLD_LOW, HUMIDITY_THRESHOLD_HIGH}} />
           <ActiveAlerts alerts={activeAlerts} />
         </div>
       </div>
