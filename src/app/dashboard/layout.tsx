@@ -12,6 +12,7 @@ import {
   Map as MapIcon,
   Package,
   Menu,
+  Megaphone,
 } from "lucide-react";
 import {
   Sheet,
@@ -27,6 +28,7 @@ const navLinks = [
   { href: "/batches", label: "Batches", icon: ClipboardList },
   { href: "/alerts", label: "Alerts", icon: Bell },
   { href: "/gps-control", label: "GPS Control", icon: MapIcon },
+  { href: "/announcements", label: "Announcements", icon: Megaphone },
 ];
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
