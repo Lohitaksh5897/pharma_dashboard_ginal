@@ -33,9 +33,9 @@ export function GpsMap({ location }: { location: { lat: number; lon: number } })
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <MapPin className="h-10 w-10 text-accent animate-pulse drop-shadow-lg" fill="hsl(var(--accent))" />
         </div>
-        <div className="absolute bottom-4 left-4 bg-background/80 p-2 rounded-md backdrop-blur-sm text-sm border shadow-lg">
+        <div className="absolute bottom-4 left-4 bg-background/80 p-2 rounded-lg backdrop-blur-sm text-sm border shadow-lg">
           <p className="font-semibold text-foreground">Current Location:</p>
-          <p className="text-muted-foreground font-mono">Lat: {location.lat.toFixed(4)}, Lon: {location.lon.toFixed(4)}</p>
+          <p className="text-muted-foreground font-mono text-xs">Lat: {location.lat.toFixed(4)}, Lon: {location.lon.toFixed(4)}</p>
         </div>
       </CardContent>
     </Card>
