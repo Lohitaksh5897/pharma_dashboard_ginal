@@ -51,12 +51,27 @@ export default function DashboardPage() {
 
   useEffect(() => {
     const sensorInterval = setInterval(() => {
-      setSensorData(prev => ({
-        temperature: prev.temperature + (Math.random() - 0.5) * 0.5,
-        humidity: Math.max(0, Math.min(100, prev.humidity + (Math.random() - 0.5))),
-        pressure: prev.pressure + (Math.random() - 0.5) * 2,
-        sealBroken: prev.sealBroken || (Math.random() < 0.001),
-      }));
+      setSensorData(prev => {
+        // Simulate more noticeable but bounded changes
+        const tempChange = (Math.random() - 0.5) * 2; // Change between -1 and 1
+        const newTemp = Math.max(10, Math.min(35, prev.temperature + tempChange));
+
+        const humidityChange = (Math.random() - 0.5) * 5; // Change between -2.5 and 2.5
+        const newHumidity = Math.max(30, Math.min(80, prev.humidity + humidityChange));
+        
+        const pressureChange = (Math.random() - 0.5) * 4; // Change between -2 and 2
+        const newPressure = Math.max(980, Math.min(1050, prev.pressure + pressureChange));
+
+        // Let's make seal breaking a rarer but possible event
+        const breakSeal = !prev.sealBroken && Math.random() < 0.05; // 5% chance to break if not already broken
+
+        return {
+          temperature: newTemp,
+          humidity: newHumidity,
+          pressure: newPressure,
+          sealBroken: prev.sealBroken || breakSeal,
+        }
+      });
     }, 5000);
 
     const locationInterval = setInterval(() => {
