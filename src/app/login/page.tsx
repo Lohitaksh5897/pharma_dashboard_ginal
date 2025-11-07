@@ -115,7 +115,7 @@ export default function LoginPage() {
                     <div className="flex justify-between items-center">
                       <FormLabel>Password</FormLabel>
                        <NextLink
-                        href="#"
+                        href="/forgot-password"
                         className="text-sm font-medium text-primary hover:underline"
                       >
                         Forgot password?
@@ -136,7 +136,7 @@ export default function LoginPage() {
         </CardContent>
         <CardFooter className="text-center text-sm text-muted-foreground justify-center">
             Don't have an account?{' '}
-            <NextLink href="#" className="font-semibold text-primary hover:underline ml-1">
+            <NextLink href="/signup" className="font-semibold text-primary hover:underline ml-1">
               Sign up
             </NextLink>
         </CardFooter>
