@@ -14,15 +14,31 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 
+// A simple email validation function
+const validateEmail = (email: string) => {
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return re.test(String(email).toLowerCase());
+};
+
 export default function AnnouncementsPage() {
+  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [isSending, setIsSending] = useState(false);
   const { toast } = useToast();
 
   const handleSend = () => {
+    if (!email.trim() || !validateEmail(email)) {
+      toast({
+        variant: "destructive",
+        title: "Invalid Email",
+        description: "Please enter a valid email address.",
+      });
+      return;
+    }
     if (!message.trim()) {
       toast({
         variant: "destructive",
@@ -31,15 +47,17 @@ export default function AnnouncementsPage() {
       });
       return;
     }
+
     setIsSending(true);
     // Simulate sending announcement
     setTimeout(() => {
       try {
         toast({
           title: "Announcement Sent",
-          description: "Your message has been broadcast to all users.",
+          description: `Your message has been sent to ${email}.`,
         });
         setMessage("");
+        setEmail("");
       } catch (e) {
         toast({
           variant: "destructive",
@@ -65,10 +83,21 @@ export default function AnnouncementsPage() {
           <CardHeader>
             <CardTitle>Create Announcement</CardTitle>
             <CardDescription>
-              Compose a message to broadcast to all users in the system.
+              Compose a message and send it to a specific email address.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
+             <div className="grid w-full gap-2">
+              <Label htmlFor="email">Recipient Email</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="name@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={isSending}
+              />
+            </div>
             <div className="grid w-full gap-2">
               <Label htmlFor="message">Your Message</Label>
               <Textarea
